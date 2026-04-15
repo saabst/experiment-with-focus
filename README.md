@@ -1,55 +1,134 @@
-# Pure Stochastic Agent Experiment
+# Pure RNG Agent Experiment v4.2
 
-An interactive tool for testing the hypothesis of **mental influence on random processes**. Unlike standard simulations, this agent is **not programmed to react** to your input. It moves using a true uniform random walk. The experiment relies entirely on your focus and the statistical data provided.
+Интерактивный инструмент для проверки гипотезы о **влиянии сознания на случайные процессы**. Агент движется по честному равномерному случайному закону — в коде **нет связи** с вашим вводом. Эксперимент полагается на вашу концентрацию и статистический анализ.
 
----
-
-## 🇷🇺 Русский
-
-Интерактивный инструмент для проверки гипотезы о **влиянии сознания на случайные процессы**. В отличие от обычных симуляций, этот агент **не запрограммирован реагировать** на ваш ввод. Он движется по честному равномерному случайному закону. Эксперимент целиком полагается на вашу концентрацию и предоставленные статистические данные.
+🔗 [English version below](#english-version)
 
 ---
 
-## 🧠 The Concept / Концепция
+## 🧠 Концепция
 
-### Original Experiment (Peoc'h, 1986)
-French researcher René Peoc'h placed chicks near a robot driven by a Random Number Generator (RNG). When the chicks were isolated but could see the robot, the robot's path statistically deviated towards them, suggesting a non-local influence of their "attention" on the RNG.
+### Оригинал (Пеос, 1986)
+Французский исследователь Рене Пеос поместил цыплят рядом с роботом, управляемым генератором случайных чисел (ГСЧ). Когда цыплята были изолированы, но могли видеть робота, его траектория статистически смещалась к ним — что интерпретировалось как возможное нелокальное влияние «внимания» на ГСЧ.
 
-### Our Digital Version
-We removed the biological subject (you are the observer/influencer) and the physical robot. 
-1. **The Agent:** Moves purely randomly. No code links it to your thoughts.
-2. **The Goal:** Focus your intention on moving the red dot towards the yellow target.
-3. **The Proof:** Watch the **"Directional Bias"** metric. In pure chaos, it hovers around `0.0000`. If your focus works, it should sustain a positive value (e.g., `+0.0500`).
+### Наша цифровая версия
+Мы убрали биологический субъект (вы — наблюдатель/влияющий) и физического робота:
+1. **Агент**: движется чисто случайно. Никакой код не связывает его с вашими мыслями.
+2. **Цель**: сфокусируйте намерение на перемещении красной точки к жёлтой цели.
+3. **Доказательство**: следите за метрикой **«Направленность» (Bias)**. При чистом хаосе она колеблется около `0.0000`. Если влияние есть — она устойчиво положительна (например, `+0.0300`).
 
 ---
 
-## 🚀 How to Run / Как запустить
+## ✨ Особенности v4.2
 
-1.  **Install Dependencies:**
-    ```bash
-    pip install pygame numpy
-    ```
-2.  **Run:**
-    ```bash
-    python3 simulation_v3_pure.py
-    ```
+| Фича | Описание |
+|------|----------|
+| 🔐 **Безопасный seed** | Исправлена генерация начального значения ГСЧ: гарантированно положительное 32-битное число |
+| 🎲 **Фаза сбора энтропии** | Перед стартом — 12 секунд нажатия клавиш для добавления «человеческого шума» в рандом |
+| ⏱️ **Таймер эксперимента** | Выбор длительности: 10с / 20с / вручную (остановка по SPACE) |
+| 📊 **Экспорт в CSV** | Нажатие `E` на экране результатов сохраняет метрики сессии в файл |
+| 🆔 **Уникальный ID сессии** | Каждая сессия получает хэш-идентификатор для трекинга и сравнения |
+| 🌐 **Двуязычный интерфейс** | Переключение RU/EN клавишей `L` |
+| 🧭 **Улучшенная навигация** | `ESC` — выход/пауза, `B` — назад в меню, `R` — новый эксперимент |
+| 📦 **Опциональная траектория** | Флаг `SAVE_TRAJECTORY` для сохранения координат в JSON (по умолчанию выключено) |
 
-## 🎮 Controls / Управление
+---
 
-| Key | Action |
-| :--- | :--- |
-| **SPACE** | Start / Pause the experiment |
-| **R** | Reset statistics and position |
-| **L** | Switch Language (RU/EN) |
-| **ESC** | Exit |
+## 🚀 Быстрый старт
 
-## 📊 Understanding the Data / Понимание данных
+### Требования
+- Python 3.8+
+- Linux (Fedora/Ubuntu), macOS или Windows
 
-*   **Steps Taken:** Total number of random moves made.
-*   **Avg Distance:** Average distance from the target. Lower is better.
-*   **Directional Bias:** The most important metric.
-    *   `0.0000`: Perfect randomness (no influence).
-    *   `> 0.0000`: The agent is statistically drifting towards the target.
-    *   `< 0.0000`: The agent is drifting away.
+### Установка
+```bash
+# Клонируйте репозиторий
+git clone <URL-вашего-репозитория>
+cd pure-rng-agent-experiment
 
-*Note: Due to the Law of Large Numbers, short-term fluctuations are normal. Look for sustained deviations over hundreds of steps.*
+# Создайте виртуальное окружение
+python3 -m venv chicken_env
+source chicken_env/bin/activate
+
+# Установите зависимости
+pip install pygame numpy
+
+# Запустите
+python3 simulation.py
+
+🎮 Управление
+Клавиша
+    
+Действие
+1 / 2 / 3
+    
+Выбор длительности: 10с / 20с / вручную
+Любые клавиши
+    
+В фазе энтропии: добавляют «человеческий шум» в seed
+SPACE
+    
+Старт/стоп эксперимента; пропуск фазы энтропии
+ESC
+    
+Выход (в меню) или пауза + результаты (в эксперименте)
+R
+    
+Новый эксперимент (на экране результатов)
+B
+    
+Назад в меню (на экране результатов)
+E
+    
+Экспорт сессии в CSV (на экране результатов)
+L
+    
+Переключение языка RU/EN
+📊 Интерпретация метрик
+Направленность (Bias)
+Диапазон: -1.0 … +1.0
+Значение
+    
+Интерпретация
+-0.05 … -0.01
+    
+Дрейф от цели
+-0.01 … +0.01
+    
+Чистая случайность (нет детектируемого влияния)
++0.01 … +0.05
+    
+Лёгкий дрейф к цели
+> +0.05
+    
+Выраженный дрейф к цели
+
+⚠️ Важно: из-за стохастической природы даже при отсутствии влияния Bias может кратковременно достигать ±0.03. Оценивайте значимость по серии из 10+ сессий, а не по одному запуску.
+
+🔬 Для исследователей
+Как повысить надёжность эксперимента
+
+    Проводите сессии в одинаковых условиях (время суток, освещение, поза).
+    Делайте минимум 10 повторов на каждую гипотезу.
+    Используйте «слепой режим»: не смотрите на Bias во время эксперимента (можно временно закомментировать отрисовку метрики).
+    Сравнивайте среднее Bias между «активной» и «базовой» фазами через t-тест.
+
+Экспорт данных для анализа
+# Включите сохранение траектории в начале файла:
+SAVE_TRAJECTORY = True
+
+# После эксперимента найдите файлы:
+# - trajectories/traj_<session_id>.json — координаты
+# - session_<session_id>_*.csv — метрики
+# - experiment_results.log — сводный лог
+
+🤝 Участие в разработке
+
+    Форкните репозиторий
+    Создайте ветку для фичи (git checkout -b feature/amazing-feature)
+    Закоммитьте изменения (git commit -m 'Добавил крутую фичу')
+    Запушьте ветку (git push origin feature/amazing-feature)
+    Откройте Pull Request
+
+📄 Лицензия
+MIT License. Свободно используйте, модифицируйте и экспериментируйте.
